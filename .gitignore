@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Test coverage (Jest)
+coverage/
+*.lcov
+.nyc_output/
+
+# Environment
+.env*
+!.env*.example
+
+# Docker (local overrides)
+.docker-compose.yml
