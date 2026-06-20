@@ -49,8 +49,8 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
           args: >
-            -Dsonar.projectKey=milysj_Back-End-TS
-            -Dsonar.organization=milysj
+            -Dsonar.projectKey=EstudeMy_EstudeMy-FrontEnd-TS
+            -Dsonar.organization=estudemy
             -Dsonar.sources=src
             -Dsonar.tests=src
             -Dsonar.test.inclusions=**/*.test.ts,**/*.spec.ts
@@ -162,13 +162,13 @@ jobs:
           subject: "Falha no CI (version) - Back-End-TS"
           body: "O processo de CI/versão falhou. Por favor, verifique os logs para mais detalhes."
           to: ${{ secrets.EMAIL_DESTINO }}
-          from: ${{ secrets.EMAIL_ORIGIN }}
+          from: ${{ secrets.EMAIL_ORIGEN }}
 
   build-hml:
     name: build-hml
     runs-on: ubuntu-latest
     needs: version
-    environment: HML
+    environment: hml
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -207,13 +207,13 @@ jobs:
           subject: "Falha no CI (build-hml) - Back-End-TS"
           body: "A build de HML falhou. Por favor, verifique os logs para mais detalhes."
           to: ${{ secrets.EMAIL_DESTINO }}
-          from: ${{ secrets.EMAIL_ORIGIN }}
+          from: ${{ secrets.EMAIL_ORIGEN }}
 
   build-prod:
     name: build-prod
     runs-on: ubuntu-latest
     needs: [build-hml, version]
-    environment: PROD
+    environment: Prod
     if: github.ref == 'refs/heads/main'
     steps:
       - name: Checkout do código
@@ -253,4 +253,4 @@ jobs:
           subject: "Falha no CI (build-prod) - Back-End-TS"
           body: "A build de PROD falhou. Por favor, verifique os logs para mais detalhes."
           to: ${{ secrets.EMAIL_DESTINO }}
-          from: ${{ secrets.EMAIL_ORIGIN }}
+          from: ${{ secrets.EMAIL_ORIGEN }}
