@@ -8,6 +8,7 @@ RUN npm ci
 COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
+COPY src/docs ./dist/docs
 
 # Runtime
 FROM node:22-alpine AS runner

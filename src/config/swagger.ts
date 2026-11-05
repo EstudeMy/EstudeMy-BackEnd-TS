@@ -13,8 +13,8 @@ const options = {
     },
     servers: [
       {
-        url: 'http://localhost:5000',
-        description: 'Servidor de Desenvolvimento',
+        url: '/',
+        description: 'Servidor Atual',
       },
     ],
     components: {
@@ -38,17 +38,19 @@ const options = {
     ],
   },
   apis: [
-    path.join(__dirname, '../routes/*.ts'),
-    path.join(__dirname, '../docs/*.yaml')
+    path.join(__dirname, '../routes/*.[jt]s'),
+    path.join(__dirname, '../docs/*.yaml'),
+    path.join(__dirname, '../../src/docs/*.yaml'),
   ],
 };
 
-const swaggerSpec = swaggerJsdoc(options);
+const swaggerSpec: any = swaggerJsdoc(options);
+
+if (swaggerSpec && swaggerSpec.paths) {
+  delete swaggerSpec.paths.openapi;
+  delete swaggerSpec.paths.info;
+}
 
 export const setupSwagger = (app: Express) => {
   app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 };
-// 100% limpo
-
-
-
